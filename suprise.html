@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Samiksha ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins', sans-serif;
+}
+
+body{
+    height:100vh;
+    overflow:hidden;
+    color:#fff;
+}
+
+/* 🔥 Background Slideshow */
+.slideshow{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    z-index:-2;
+}
+
+.slideshow img{
+    position:absolute;
+    width:100%;
+    height:100%;
+    object-fit:contain;
+    opacity:0;
+    animation: slideShow 20s infinite;
+}
+
+.slideshow img:nth-child(1){animation-delay:0s;}
+.slideshow img:nth-child(2){animation-delay:5s;}
+.slideshow img:nth-child(3){animation-delay:10s;}
+.slideshow img:nth-child(4){animation-delay:15s;}
+
+@keyframes slideShow{
+    0%{opacity:0;}
+    10%{opacity:1;}
+    30%{opacity:1;}
+    40%{opacity:0;}
+    100%{opacity:0;}
+}
+
+/* Dark overlay for readability */
+.overlay{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.55);
+    z-index:-1;
+}
+
+.container{
+    height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:20px;
+    animation: fadeIn 2s ease;
+}
+
+h1{
+    font-family:'Great Vibes', cursive;
+    font-size:3.8rem;
+    margin-bottom:15px;
+    animation: glow 2s infinite alternate;
+}
+
+p{
+    font-size:1.2rem;
+    max-width:520px;
+    line-height:1.7;
+    margin-bottom:25px;
+}
+
+.buttons{
+    display:flex;
+    gap:25px;
+}
+
+button{
+    padding:14px 32px;
+    border:none;
+    border-radius:30px;
+    font-size:1.1rem;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+#yes{
+    background:#ff4d6d;
+    color:#fff;
+    box-shadow:0 0 20px #ff4d6d;
+}
+
+#yes:hover{
+    transform:scale(1.15);
+    box-shadow:0 0 40px #ff4d6d;
+}
+
+#no{
+    background:transparent;
+    border:2px solid #fff;
+    color:#fff;
+    position:relative;
+}
+
+/* Floating Hearts */
+.hearts{
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    pointer-events:none;
+}
+
+.heart{
+    position:absolute;
+    font-size:22px;
+    animation: floatUp 6s linear infinite;
+}
+
+@keyframes floatUp{
+    0%{transform:translateY(100vh) scale(0.5); opacity:0;}
+    50%{opacity:1;}
+    100%{transform:translateY(-10vh) scale(1.2); opacity:0;}
+}
+
+@keyframes fadeIn{
+    from{opacity:0; transform:translateY(40px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+@keyframes glow{
+    from{text-shadow:0 0 12px #ffb3c6;}
+    to{text-shadow:0 0 30px #ff4d6d;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- 📸 Slideshow -->
+<div class="slideshow">
+    <img src="photo11.jpeg">
+    <img src="photo22.jpeg">
+    <img src="photo33.jpeg">
+    <img src="photo44.jpeg">
+</div>
+
+<div class="overlay"></div>
+
+<div class="container">
+    <h1>Dear Samiksha ❤️</h1>
+
+    <p>
+        Every picture here holds a memory…  
+        every memory holds a feeling…  
+        and every feeling leads me back to you.
+        <br><br>
+        So today, I just want to ask you one thing.
+    </p>
+
+    <h1>Will you be mine? 💍</h1>
+    <p>— With all my heart,<br><b>Subash ❤️</b></p>
+
+    <div class="buttons">
+        <button id="yes">YES ❤️</button>
+        <button id="no">No 🙈</button>
+    </div>
+</div>
+
+<div class="hearts"></div>
+
+<script>
+const noBtn = document.getElementById("no");
+const yesBtn = document.getElementById("yes");
+const heartsContainer = document.querySelector(".hearts");
+
+/* No button runs away 😏 */
+noBtn.addEventListener("mouseover", () => {
+    const x = Math.random() * (window.innerWidth - 120);
+    const y = Math.random() * (window.innerHeight - 80);
+    noBtn.style.position = "absolute";
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+});
+
+/* YES screen */
+yesBtn.addEventListener("click", () => {
+    document.body.innerHTML = `
+        <div style="height:100vh;display:flex;justify-content:center;align-items:center;text-align:center;background:black;color:white;">
+            <div>
+                <h1 style="font-family:'Great Vibes', cursive; font-size:4.5rem;">
+                    Samiksha ❤️ Subash
+                </h1>
+                <p style="font-size:1.5rem;margin-top:20px;">
+                    You just made me the happiest person alive 🌹<br>
+                    Our story starts here…
+                </p>
+            </div>
+        </div>
+    `;
+});
+
+/* Floating hearts */
+function createHeart(){
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random()*100 + "vw";
+    heart.style.animationDuration = (Math.random()*3 + 3) + "s";
+    heartsContainer.appendChild(heart);
+    setTimeout(()=>heart.remove(),6000);
+}
+setInterval(createHeart,250);
+</script>
+
+</body>
+</html>
